@@ -1,0 +1,83 @@
+import Link from "next/link";
+
+const items = [ //these are arrays guys!
+    {
+        slug : "first-post",
+        title : 'My First Post',
+        date : '2024-01-01',
+        categories : ['Tech, Programming'],
+        content : 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure fuga natus distinctio est repudiandae amet possimus sequi, commodi autem esse praesentium, ut tempore suscipit molestias! Rerum quae laborum autem eum suscipit, nesciunt ea reiciendis quas similique corrupti voluptas quis ipsum quisquam odio nemo quidem dolorem. Aliquam quibusdam dolore, architecto et recusandae eaque culpa amet obcaecati, fugiat rerum, illo doloribus ut sit rem earum vitae delectus dolorum iste voluptatum eligendi. A temporibus, ab vero repellendus quibusdam numquam ullam autem explicabo odio consequuntur rem perspiciatis tenetur alias eum corporis fuga velit officiis pariatur necessitatibus modi quam totam. Autem labore consequuntur omnis ad?'
+    },
+    {
+        slug : "second-post",
+        title : 'My Second Post',
+        date : '2024-02-01',
+        categories : ['Sociology, Informatics'],
+        content : 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure fuga natus distinctio est repudiandae amet possimus sequi, commodi autem esse praesentium, ut tempore suscipit molestias! Rerum quae laborum autem eum suscipit, nesciunt ea reiciendis quas similique corrupti voluptas quis ipsum quisquam odio nemo quidem dolorem. Aliquam quibusdam dolore, architecto et recusandae eaque culpa amet obcaecati, fugiat rerum, illo doloribus ut sit rem earum vitae delectus dolorum iste voluptatum eligendi. A temporibus, ab vero repellendus quibusdam numquam ullam autem explicabo odio consequuntur rem perspiciatis tenetur alias eum corporis fuga velit officiis pariatur necessitatibus modi quam totam. Autem labore consequuntur omnis ad?'
+    },
+    {
+        slug : "third-post",
+        title : 'My Third Post',
+        date : '2024-04-03',
+        categories : ['Biology, Geography'],
+        content : 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure fuga natus distinctio est repudiandae amet possimus sequi, commodi autem esse praesentium, ut tempore suscipit molestias! Rerum quae laborum autem eum suscipit, nesciunt ea reiciendis quas similique corrupti voluptas quis ipsum quisquam odio nemo quidem dolorem. Aliquam quibusdam dolore, architecto et recusandae eaque culpa amet obcaecati, fugiat rerum, illo doloribus ut sit rem earum vitae delectus dolorum iste voluptatum eligendi. A temporibus, ab vero repellendus quibusdam numquam ullam autem explicabo odio consequuntur rem perspiciatis tenetur alias eum corporis fuga velit officiis pariatur necessitatibus modi quam totam. Autem labore consequuntur omnis ad?'
+    },
+    {
+        slug : "Fourth-post",
+        title : 'My Fouth Post',
+        date : '2024-08-06',
+        categories : ['Math, Chemistry'],
+        content : 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure fuga natus distinctio est repudiandae amet possimus sequi, commodi autem esse praesentium, ut tempore suscipit molestias! Rerum quae laborum autem eum suscipit, nesciunt ea reiciendis quas similique corrupti voluptas quis ipsum quisquam odio nemo quidem dolorem. Aliquam quibusdam dolore, architecto et recusandae eaque culpa amet obcaecati, fugiat rerum, illo doloribus ut sit rem earum vitae delectus dolorum iste voluptatum eligendi. A temporibus, ab vero repellendus quibusdam numquam ullam autem explicabo odio consequuntur rem perspiciatis tenetur alias eum corporis fuga velit officiis pariatur necessitatibus modi quam totam. Autem labore consequuntur omnis ad?'
+    },
+    {
+        slug : "Fifth-post",
+        title : 'My Fifth Post',
+        date : '2025-01-21',
+        categories : ['Education, Science'],
+        content : 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure fuga natus distinctio est repudiandae amet possimus sequi, commodi autem esse praesentium, ut tempore suscipit molestias! Rerum quae laborum autem eum suscipit, nesciunt ea reiciendis quas similique corrupti voluptas quis ipsum quisquam odio nemo quidem dolorem. Aliquam quibusdam dolore, architecto et recusandae eaque culpa amet obcaecati, fugiat rerum, illo doloribus ut sit rem earum vitae delectus dolorum iste voluptatum eligendi. A temporibus, ab vero repellendus quibusdam numquam ullam autem explicabo odio consequuntur rem perspiciatis tenetur alias eum corporis fuga velit officiis pariatur necessitatibus modi quam totam. Autem labore consequuntur omnis ad?'
+    }
+]
+
+const BlogPage=()=>{
+    return(
+        <div>
+            <video src="/bg.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute inset-0 w-screen h-screen object-cover z-0"
+            ></video>
+            <h1 className = "relative z-10 text-6xl font-bold text-amber-50 justify-center ml-45">Blog Post</h1>
+            <h1 className = "relative z-10 pt-3 text-xl font-bold mb-4 text-amber-50 justify-center ml-63">Felicia's Diary</h1>
+            
+            <div className = "relative z-10 flex flex-col items-start">
+                {items.map((item) => ( 
+                    <div
+                        key={item.slug}
+                        className="bg-amber-50 p-4 w-full rounded-md shadow-black shadow-md my-4 dark:text-white dark:bg-gray-900"
+                    >
+                        <div>
+                            <div className="flex flex-row justify-between items-center mb-4">
+                                <h1 className="text-2xl font-bold">{item.title}</h1> 
+                                <h2 className="text-sm"> {item.date.split('-').reverse().join('/')}</h2>
+
+                            </div>
+                            <p className="mb-4">{item.content.slice(0, 200)}...</p>
+                            <div className="bg-green-200 p-2 rounded-md w-fit">{item.categories.join(', ')}</div>
+                            <Link
+                                href={`/pages/blog/${item.slug}`}
+                                className="cursor-pointer hover:underline text-blue-600 hover:text-blue-800 "
+
+                            >
+                                Baca Selengkapnya
+                            </Link>
+                        </div>
+                     </div>
+            ))}
+              </div>     
+        </div>
+        );
+};
+
+export default BlogPage;
